@@ -5,10 +5,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Define tours slugs manually as per current project implementation
     const tours = [
-        'free-tour-santiago-imprescindible',
-        'tour-mut-santiago-urbano',
-        'tour-dictadura-chile-1973',
-        'tour-barrio-yungay-arte-urbano',
+        'tour-barrio-italia-mut',
+        'tour-teleferico-mut',
     ]
 
     const tourEntries = tours.map((slug) => ({

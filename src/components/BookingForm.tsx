@@ -2,13 +2,27 @@
 
 import { useState } from "react";
 import { Mail, Users, Loader2, CheckCircle2 } from "lucide-react";
-import { sendToN8n } from "@/app/actions";
+
+const WHATSAPP_NUMBER = "56983072325";
+
+const TOUR_NAMES: Record<string, string> = {
+    "tour-barrio-italia-mut": "Santiago Viral: Barrio Italia y MUT",
+    "tour-teleferico-mut": "Teleférico Sanhattan y MUT",
+};
+
+function formatFecha(fecha: string): string {
+    if (!fecha) return "";
+    const [y, m, d] = fecha.split("-");
+    if (!y || !m || !d) return fecha;
+    return `${d}/${m}/${y}`;
+}
 
 export default function BookingForm() {
     const [loading, setLoading] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+    const [waUrl, setWaUrl] = useState("");
     const [formData, setFormData] = useState({
-        tour: "Santiago Essentials (Free Tour)",
+        tour: "tour-barrio-italia-mut",
         nombre: "",
         email: "",
         fecha: "",
@@ -16,23 +30,37 @@ export default function BookingForm() {
         personas: "1",
     });
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const buildWhatsAppUrl = () => {
+        const lines = [
+            "*NUEVA RESERVA - Free Walking Tour Santiago*",
+            "",
+            `👤 Nombre: ${formData.nombre}`,
+            `📧 Email: ${formData.email}`,
+            `🎫 Tour: ${TOUR_NAMES[formData.tour] || formData.tour}`,
+            `📅 Fecha: ${formatFecha(formData.fecha)}`,
+            `⏰ Hora: ${formData.hora}`,
+            `👥 Personas: ${formData.personas}`,
+        ];
+        const message = lines.join("\n");
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    };
+
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
 
-        // Usamos la Server Action para evitar errores de CORS
-        const result = await sendToN8n({
-            ...formData,
-            fuente: "Sitio Web Oficial"
-        });
+        const url = buildWhatsAppUrl();
+        setWaUrl(url);
 
-        if (result.success) {
-            setSubmitted(true);
-        } else {
-            alert("Hubo un error al procesar tu reserva. Por favor intenta nuevamente.");
+        // Abrimos WhatsApp con el mensaje de reserva ya redactado
+        const win = window.open(url, "_blank", "noopener,noreferrer");
+        if (!win) {
+            // Si el navegador bloquea el popup, redirigimos en la misma pestaña
+            window.location.href = url;
         }
 
         setLoading(false);
+        setSubmitted(true);
     };
 
     if (submitted) {
@@ -43,8 +71,16 @@ export default function BookingForm() {
                 </div>
                 <h3 className="text-2xl font-black text-primary mb-4 uppercase">¡RESERVA ENVIADA!</h3>
                 <p className="text-slate-600 font-bold mb-8 leading-relaxed">
-                    Hemos recibido tus datos. Te enviaremos un correo de confirmación a <span className="text-primary">{formData.email}</span> muy pronto.
+                    Abrimos WhatsApp con tus datos. Solo debes <strong>enviar el mensaje</strong> para que Carlos te confirme la reserva.
                 </p>
+                <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-black text-green-700 uppercase tracking-widest hover:text-green-800 transition-colors mb-4"
+                >
+                    ¿No se abrió? Abrir WhatsApp
+                </a>
                 <button
                     onClick={() => setSubmitted(false)}
                     className="text-xs font-black text-slate-400 uppercase tracking-widest hover:text-primary transition-colors"
@@ -61,15 +97,13 @@ export default function BookingForm() {
                 <div>
                     <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Selecciona tu experiencia</label>
                     <select
-                        className="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-primary focus:ring-2 focus:ring-accent outline-none appearance-none cursor-pointer"
+                        className="w-full p-4 bg-slate-50 border border-slate-100 rounded-md font-bold text-primary focus:ring-2 focus:ring-accent outline-none appearance-none cursor-pointer"
                         value={formData.tour}
                         onChange={(e) => setFormData({ ...formData, tour: e.target.value })}
                         disabled={loading}
                     >
-                        <option value="Santiago Essentials (Free Tour)">Santiago Essentials (Free Tour)</option>
-                        <option value="MUT Santiago Urbano" disabled>MUT Santiago Urbano - PRÓXIMAMENTE</option>
-                        <option value="Tour Dictadura Chile 1973" disabled>Tour Dictadura Chile 1973 - PRÓXIMAMENTE</option>
-                        <option value="Street Art Barrio Yungay" disabled>Street Art Barrio Yungay - PRÓXIMAMENTE</option>
+                        <option value="tour-barrio-italia-mut">Santiago Viral: Barrio Italia y MUT</option>
+                        <option value="tour-teleferico-mut">Teleférico Sanhattan y MUT - PRÓXIMAMENTE</option>
                     </select>
                 </div>
 

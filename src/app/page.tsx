@@ -5,58 +5,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import BookingForm from "@/components/BookingForm";
-import { Star, ShieldCheck, Map, Users, Award, CheckCircle2, ArrowRight, MapPin, Mail, Phone } from "lucide-react";
-import { motion } from "framer-motion";
+import { Award, CheckCircle2, ArrowRight, MapPin, Mail, Phone } from "lucide-react";
+
 import { useEffect, useState } from "react";
 
 const initialTours = [
   {
-    id: "essentials",
+    id: "barrio-italia-mut",
     active: true,
     comingSoon: false,
-    title: "Santiago Todo en Uno",
-    subtitle: "Imprescindibles y mucho más",
-    description: "El tour oficial de Carlos. Descubre la Plaza de Armas, La Moneda y el Santa Lucía con el guía mejor valorado.",
-    image: "/tours/esenciales.jpg",
-    slug: "free-tour-santiago-imprescindible",
-    tag: "Top #1",
-    color: "bg-blue-50"
-  },
-  {
-    id: "mut",
-    active: true,
-    comingSoon: true,
-    title: "MUT Santiago Urbano",
-    subtitle: "El nuevo corazón de la ciudad",
-    description: "Explora el primer mercado urbano sustentable de Chile. Arquitectura, diseño y la nueva cara de Santiago.",
-    image: "/tours/mut.jpg",
-    slug: "tour-mut-santiago-urbano",
-    tag: "Nuevo & Moderno",
+    title: "Santiago Viral: Barrio Italia y MUT",
+    subtitle: "Diseño y gastronomía",
+    description: "Explora el distrito más creativo de Santiago y el innovador mercado MUT. Una experiencia vibrante y deliciosa.",
+    image: "/tours/tour-1/barrio-italia.jpg",
+    slug: "tour-barrio-italia-mut",
+    tag: "Nuevo",
     color: "bg-orange-50"
   },
   {
-    id: "history",
-    active: true,
+    id: "teleferico-mut",
+    active: false,
     comingSoon: true,
-    title: "Memoria Histórica",
-    subtitle: "Dictadura y Resiliencia",
-    description: "Un recorrido solemne y profundo sobre el golpe de 1973. Historia narrada con respeto y rigor.",
-    image: "/tours/dictadura.jpg",
-    slug: "tour-dictadura-chile-1973",
-    tag: "Cultural",
-    color: "bg-slate-50"
-  },
-  {
-    id: "art",
-    active: true,
-    comingSoon: true,
-    title: "Street Art Yungay",
-    subtitle: "Bario Cool y Bohemia",
-    description: "Muralismo y patrimonio en el barrio más vibrante. El Santiago joven que pocos conocen.",
-    image: "/tours/yungay.jpg",
-    slug: "tour-barrio-yungay-arte-urbano",
-    tag: "Fotogénico",
-    color: "bg-purple-50"
+    title: "Teleférico Sanhattan y MUT",
+    subtitle: "Santiago desde las alturas",
+    description: "Contempla la ciudad desde el aire y sumérgete en su mayor epicentro culinario. Una ruta cosmopolita única.",
+    image: "/tours/proximamente.jpg",
+    slug: "tour-teleferico-mut",
+    tag: "Próximamente",
+    color: "bg-blue-50"
   }
 ];
 
@@ -87,66 +63,55 @@ export default function Home() {
       .catch(err => console.error("Error fetching tour status:", err));
   }, []);
 
-  const activeTours = tours.filter(t => t.active);
-
   return (
     <div className="flex flex-col w-full bg-white text-slate-900">
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-slate-100">
-          <Image
-            src="/hero-santiago.jpg"
-            alt="Skyline Santiago"
-            fill
-            className="object-cover opacity-30 scale-105"
-            priority
-          />
-        </div>
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 text-primary px-5 py-2 rounded-full mb-8 shadow-sm">
-              <Award size={16} />
-              <span className="text-xs font-black uppercase tracking-widest">Guía LocalExpert #1 en Santiago</span>
-            </div>
-            <h1 className="text-6xl md:text-9xl font-black font-outfit text-primary mb-6 leading-[0.85] tracking-tighter">
-              CAMINA <br />
-              <span className="text-accent underline decoration-accent/20 decoration-[12px] underline-offset-4">SANTIAGO</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-slate-600 mb-12 max-w-2xl mx-auto font-semibold leading-relaxed">
-              Descubre la ciudad con <span className="text-primary font-black">Carlos</span>, el guía mejor valorado. Sin intermediarios, sin grupos masivos. Solo historias reales.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-5 justify-center">
-              <Link href="#tours" className="bg-primary text-white px-10 py-5 rounded-2xl font-black text-lg shadow-xl hover:bg-primary-dark transition-all flex items-center justify-center gap-2">
-                VER TOURS <ArrowRight size={20} />
-              </Link>
-              <Link href="#reservar" className="bg-accent text-white px-10 py-5 rounded-2xl font-black text-lg shadow-xl hover:bg-orange-600 transition-all">
-                RESERVAR DIRECTA
-              </Link>
-            </div>
-          </motion.div>
+      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-16">
+        <div className="absolute inset-0 bg-[url('/hero-santiago.jpg')] bg-center bg-no bg-[length:cover] opacity-20 mix-blend-multiply"></div>
+        <div className="relative z-10 text-center px-4 max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-100 text-primary px-4 py-2.5 rounded-full mb-6 shadow-sm">
+            <Award size={14} />
+            <span className="text-xs font-black uppercase tracking-widest">Guía LocalExpert #1 en Santiago</span>
+          </div>
+          <h1 className="text-5xl md:text-6xl font-black font-outfit text-primary mb-4 leading-[0.9] tracking-tighter">
+            CAMINA
+            <br />
+            <span className="text-orange-600 underline decoration-orange/20 decoration-[8px] underline-offset-3">SANTIAGO</span>
+          </h1>
+          <p className="text-base md:text-lg text-slate-600 mb-8 max-w-xl mx-auto font-medium leading-relaxed">
+            Descubre la ciudad con Carlos, el guía mejor valorado. Sin intermediarios, sin grupos masivos. Solo historias reales.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="#tours" className="bg-primary text-white px-6 py-3 rounded-md font-black text-lg shadow-sm hover:bg-primary-dark transition-colors flex items-center justify-center gap-2">
+              VER TOURS <ArrowRight size={18} />
+            </Link>
+            <Link href="#reservar" className="bg-orange-600 text-white px-6 py-3 rounded-md font-black text-lg shadow-sm hover:bg-orange-700 transition-colors">
+              RESERVAR DIRECTA
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Stats Bar */}
-      <section className="py-16 bg-slate-50 border-y border-slate-200">
+      <section className="py-12 bg-slate-50 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center">
-              <span className="block text-4xl md:text-5xl font-black text-primary mb-1">15k+</span>
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Viajeros</span>
+              <span className="block text-3xl md:text-4xl font-black text-primary mb-1">15,000+</span>
+              <span className="text-[0.75rem] font-black uppercase tracking-widest text-slate-400">Viajeros</span>
             </div>
             <div className="text-center">
-              <span className="block text-4xl md:text-5xl font-black text-accent mb-1">4.9</span>
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Rating GuruWalk</span>
+              <span className="block text-3xl md:text-4xl font-black text-accent mb-1">4.9</span>
+              <span className="text-[0.75rem] font-black uppercase tracking-widest text-slate-400">Rating</span>
             </div>
             <div className="text-center">
-              <span className="block text-4xl md:text-5xl font-black text-blue-600 mb-1">Local</span>
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Expert Civitatis</span>
+              <span className="block text-3xl md:text-4xl font-black text-primary mb-1">Local</span>
+              <span className="text-[0.75rem] font-black uppercase tracking-widest text-slate-400">Guía</span>
             </div>
             <div className="text-center">
-              <span className="block text-4xl md:text-5xl font-black text-green-600 mb-1">100%</span>
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Guía Real</span>
+              <span className="block text-3xl md:text-4xl font-black text-success mb-1">100%</span>
+              <span className="text-[0.75rem] font-black uppercase tracking-widest text-slate-400">Garantizado</span>
             </div>
           </div>
         </div>
@@ -159,29 +124,29 @@ export default function Home() {
             <h2 className="text-5xl md:text-7xl font-black font-outfit text-primary mb-6 leading-none">NUESTRAS <br /> <span className="text-accent underline decoration-accent/10 decoration-[8px]">RUTAS</span></h2>
             <p className="text-xl text-slate-500 font-medium">Diseñadas para ser leídas bajo el sol. Elige tu próxima aventura por Santiago.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {tours.map((tour) => {
               const isDisabled = tour.comingSoon || !tour.active;
 
               if (isDisabled) {
                 return (
-                  <div key={tour.id} className="group relative flex flex-col bg-slate-50 rounded-[2rem] overflow-hidden border border-slate-100 opacity-80 cursor-default">
+                  <div key={tour.id} className="relative flex flex-col bg-slate-50 rounded-md overflow-hidden border border-slate-100 opacity-80 cursor-default">
                     <div className="relative h-64 overflow-hidden bg-slate-200 grayscale">
-                      <Image src={tour.image} alt={tour.title} fill className="object-cover" />
-                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center z-10">
-                        <span className="text-sm font-black uppercase tracking-widest text-white border border-white/50 px-4 py-2 rounded-full backdrop-blur-sm">
-                          PRÓXIMAMENTE
+                      <Image src={tour.image} alt={tour.title} fill className="object-cover transition-opacity duration-300" />
+                      <div className="absolute inset-0 bg-black/60 flex items-center justify-center z-10">
+                        <span className="text-sm font-black uppercase tracking-widest text-white px-4 py-2 rounded-full backdrop-blur-sm border border-white/20">
+                          Próximamente
                         </span>
                       </div>
                     </div>
-                    <div className="p-8 flex flex-col items-start text-left bg-slate-50">
-                      <h3 className="text-2xl font-black font-outfit text-slate-400 leading-none mb-2">
+                    <div className="p-6 flex flex-col items-start text-left bg-slate-50">
+                      <h3 className="text-xl font-medium font-outfit text-slate-400 leading-snappy mb-2">
                         {tour.title}
                       </h3>
-                      <p className="text-xs font-bold text-slate-300 uppercase tracking-widest mb-4">
+                      <p className="text-xs font-bold text-slate-300 uppercase tracking-widest mb-2">
                         {tour.subtitle}
                       </p>
-                      <p className="text-sm text-slate-400 leading-relaxed font-medium">
+                      <p className="text-sm text-slate-400 leading-relaxed">
                         {tour.description}
                       </p>
                     </div>
@@ -190,29 +155,29 @@ export default function Home() {
               }
 
               return (
-                <Link key={tour.id} href={`/tours/${tour.slug}`} className="group relative flex flex-col bg-white rounded-[2rem] overflow-hidden tour-card-shadow border border-slate-100 transition-all hover:-translate-y-2">
+                <Link key={tour.id} href={`/tours/${tour.slug}`} className="group relative flex flex-col bg-white rounded-md overflow-hidden border border-slate-100 transition-all hover:-translate-y-2">
                   <div className="relative h-64 overflow-hidden bg-slate-200">
-                    <Image src={tour.image} alt={tour.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur shadow-sm border border-slate-100 px-4 py-1.5 rounded-full z-10">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-primary">{tour.tag}</span>
+                    <Image src={tour.image} alt={tour.title} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute top-4 right-4 bg-white/80 backdrop-blur border border-slate-100 px-3 py-1 rounded-full z-10">
+                      <span className="text-[9px] font-black uppercase tracking-widest text-primary">{tour.tag}</span>
                     </div>
                   </div>
-                  <div className="p-8 flex flex-col items-start text-left">
-                    <div className="flex gap-2 mb-3">
-                      <span className="text-[10px] font-bold bg-slate-100 px-2 py-0.5 rounded text-slate-500">2.5h</span>
-                      <span className="text-[10px] font-bold bg-slate-100 px-2 py-0.5 rounded text-slate-500">🇪🇸 🇬🇧</span>
+                  <div className="p-6 flex flex-col items-start text-left">
+                    <div className="flex gap-1.5 mb-2">
+                      <span className="text-xs font-bold bg-slate-100 px-1.5 py-0.5 rounded text-slate-500">2.5h</span>
+                      <span className="text-xs font-bold bg-slate-100 px-1.5 py-0.5 rounded text-slate-500">🇪🇸 🇬🇧</span>
                     </div>
-                    <h3 className="text-2xl font-black font-outfit text-primary leading-none mb-2 group-hover:text-accent transition-colors">
+                    <h3 className="text-xl font-black font-outfit text-primary leading-none mb-2 group-hover:text-accent transition-colors">
                       {tour.title}
                     </h3>
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+                    <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
                       {tour.subtitle}
                     </p>
                     <p className="text-sm text-slate-600 leading-relaxed font-medium">
                       {tour.description}
                     </p>
-                    <div className="mt-6 flex items-center gap-2 text-primary font-black text-xs uppercase tracking-tighter group-hover:translate-x-2 transition-transform">
-                      Ver Detalles <ArrowRight size={14} />
+                    <div className="mt-4 flex items-center gap-1.5 text-primary font-black text-xs uppercase tracking-tighter group-hover:translate-x-2 transition-transform">
+                      Ver Detalles <ArrowRight size={12} />
                     </div>
                   </div>
                 </Link>

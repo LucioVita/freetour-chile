@@ -26,7 +26,7 @@ export default function Chatbot() {
         script.innerHTML = `
             import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
-            createChat({
+            const chat = createChat({
                 webhookUrl: 'https://n8n.resto.guruweb.com.ar/webhook/e8139814-45bd-4f01-a15f-7154b0bb948d/chat',
                 showWelcomeMessage: true,
                 title: 'Pati',
@@ -43,10 +43,24 @@ export default function Chatbot() {
                     }
                 }
             });
+
+            window.addEventListener('open-chatbot', () => {
+                chat.open();
+            });
         `;
         document.body.appendChild(script);
 
-        return () => { };
+        const handleOpenChatbot = () => {
+            const toggleBtn = document.querySelector<HTMLElement>(
+                '.chat-window-toggle, .n8n-chat-widget button'
+            );
+            toggleBtn?.click();
+        };
+        window.addEventListener('open-chatbot', handleOpenChatbot);
+
+        return () => {
+            window.removeEventListener('open-chatbot', handleOpenChatbot);
+        };
     }, []);
 
     return (

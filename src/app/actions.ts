@@ -2,7 +2,7 @@
 
 const N8N_WEBHOOK_URL = "https://n8n.resto.guruweb.com.ar/webhook/carlos-activador";
 
-export async function sendToN8n(data: any) {
+export async function sendToN8n(data: Record<string, unknown>) {
     try {
         const response = await fetch(N8N_WEBHOOK_URL, {
             method: "POST",

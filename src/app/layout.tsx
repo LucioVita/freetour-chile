@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Chatbot from "@/components/Chatbot";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
@@ -57,12 +57,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${inter.variable} ${outfit.variable}`}>
-      <body className="antialiased min-h-screen flex flex-col bg-white overflow-x-hidden">
+      <body suppressHydrationWarning className="antialiased min-h-screen flex flex-col bg-white overflow-x-hidden">
         <Navbar />
         <main className="flex-grow">
           {children}
         </main>
-        <Chatbot />
+        <WhatsAppButton />
       </body>
     </html>
   );

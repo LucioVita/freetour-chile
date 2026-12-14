@@ -10,7 +10,7 @@ export async function GET() {
             return NextResponse.json(JSON.parse(fileContent));
         }
         return NextResponse.json({});
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: 'Failed to read status' }, { status: 500 });
     }
 }
