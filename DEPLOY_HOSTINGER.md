@@ -45,6 +45,14 @@ un proceso Node corriendo.
 Subir el proyecto **excluyendo** `node_modules/`, `.next/`, `imagenes-tour-1/` y `.git/`
 (son pesados o se regeneran). El resto de archivos, incluido `public/`, va completo.
 
+> **Generá el ZIP con `npm run zip`, nunca con "Compress-Archive".**
+> El compresor de Windows escribe las carpetas sin bits de permiso (`mode 000`) y con
+> separador `\`. Al descomprimir en el servidor de Hostinger esas carpetas quedan
+> ilegibles y el build muere con
+> `EACCES: permission denied, scandir '.../src/app/api/tour-status'`.
+> El script `scripts/package-zip.cjs` genera un ZIP con `made by = Unix`, rutas con `/`
+> y permisos `0755` (carpetas) / `0644` (archivos).
+
 ---
 
 ## 3. Configurar la app Node en hPanel
