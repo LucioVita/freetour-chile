@@ -1,7 +1,7 @@
 # 🚀 Despliegue en Hostinger (hosting compartido con Node.js)
 
 Este proyecto es una app **Next.js 16** con rutas dinámicas (`/tours/[slug]`) y una API route
-(`/api/webhook/tour-status`), así que **no** se puede publicar como sitio estático: necesita
+(`/api/tour-status`), así que **no** se puede publicar como sitio estático: necesita
 un proceso Node corriendo.
 
 ---
@@ -108,7 +108,7 @@ Y **Restart** desde hPanel (el proceso no recarga el nuevo build solo).
 
 1. **`.next` se genera en el servidor.** Nunca subas la carpeta `.next` de tu PC: el build
    debe hacerse en el hosting para que coincida el sistema operativo.
-2. **La API webhook escribe en disco:** `src/app/api/webhook/tour-status/route.ts` guarda
+2. **La API webhook escribe en disco:** `src/app/api/tour-status/route.ts` guarda
    en `src/data/tours-status.json`. Necesita permisos de escritura (por defecto suelen estar
    bien en hosting compartido). Si n8n recibe un 500, revisar permisos de esa carpeta.
 3. **Ese archivo de estado conserva slugs viejos** (`free-tour-santiago-imprescindible`, etc.).

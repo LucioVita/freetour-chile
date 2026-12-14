@@ -43,7 +43,7 @@ export default function HomeClient() {
     // URL de la API - usa Hostinger en producción o API local en desarrollo
     const apiUrl = process.env.NEXT_PUBLIC_API_URL
       ? `${process.env.NEXT_PUBLIC_API_URL}/tour-status.php`
-      : '/api/webhook/tour-status';
+      : '/api/tour-status';
 
     fetch(apiUrl)
       .then(res => res.json())
