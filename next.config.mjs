@@ -1,4 +1,8 @@
 const nextConfig = {
+  eslint: {
+    // El build de Hostinger no debe romperse por lint; se corre aparte con `npm run lint`.
+    ignoreDuringBuilds: true,
+  },
   images: {
     remotePatterns: [
       {

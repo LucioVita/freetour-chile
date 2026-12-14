@@ -1,8 +1,14 @@
 # 🚀 Despliegue en Hostinger (hosting compartido con Node.js)
 
-Este proyecto es una app **Next.js 16** con rutas dinámicas (`/tours/[slug]`) y una API route
-(`/api/tour-status`), así que **no** se puede publicar como sitio estático: necesita
+Este proyecto es una app **Next.js 15 (15.5.29)** con rutas dinámicas (`/tours/[slug]`) y una
+API route (`/api/tour-status`), así que **no** se puede publicar como sitio estático: necesita
 un proceso Node corriendo.
+
+> **¿Por qué Next 15 y no 16?** Los binarios nativos de SWC que trae Next 16 exigen
+> `GLIBC >= 2.30`, y el contenedor de build de Hostinger tiene glibc 2.28: el compilador
+> cae al fallback WASM y el build muere con `Build error occurred`. Los binarios de Next 15
+> solo piden `GLIBC 2.17`, así que compilan nativo sin problemas. **No actualizar a Next 16
+> en este hosting.**
 
 ---
 
@@ -11,7 +17,7 @@ un proceso Node corriendo.
 | Cosa | Detalle |
 |---|---|
 | Plan de Hostinger | Business / Cloud (los planes con **Node.js** en hPanel) |
-| Versión de Node | **22** (Next 16 exige ≥ 20.9) |
+| Versión de Node | **20** o **22** (Next 15 exige ≥ 18.18) |
 | Dominio | Apuntando al plan (DNS ya configurado) |
 | Archivos | `server.js` en la raíz del proyecto (ya está en el repo) |
 
@@ -47,7 +53,7 @@ hPanel → **Avanzado → Node.js** → *Crear aplicación*:
 
 | Campo | Valor |
 |---|---|
-| Versión de Node.js | **22** |
+| Versión de Node.js | **20** o **22** |
 | Application root | la carpeta donde quedó el proyecto (ej. `domains/tudominio.com/app`) |
 | Application URL | `tudominio.com` (o el subdominio que corresponda) |
 | Application startup file | **`server.js`** |
