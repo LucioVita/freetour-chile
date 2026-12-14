@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,42 +29,43 @@ interface TourDetail {
 const toursData: Record<string, TourDetail> = {
     "tour-barrio-italia-mut": {
         active: true,
-        title: "Santiago Viral: Barrio Italia y MUT",
-        tagline: "Diseño, arte y gastronomía de vanguardia",
-        description: "Un recorrido a pie por el Bohemio Barrio Italia y el vanguardista Mercado Urbano Tobalaba (MUT): la cara más moderna, creativa y deliciosa de Santiago de Chile.",
+        title: "Santiago Viral: MUT y Barrio Italia",
+        tagline: "Gastronomía, diseño y vida local de vanguardia",
+        description: "Un recorrido a pie por el vanguardista Mercado Urbano Tobalaba (MUT) y el bohemio Barrio Italia: la cara más moderna, creativa y deliciosa de Santiago de Chile.",
         longContent: [
-            "Santiago Viral: A Pie Por el Barrio Italia y el Mercado Urbano Tobalaba (MUT).",
-            "Si te preguntas qué hacer en Santiago de Chile más allá del casco histórico, este tour a pie diseñado para explorar los epicentros culturales y gastronómicos más virales del momento, te hará descubrir la cara más moderna, creativa y deliciosa de Santiago de Chile, el Bohemio Barrio Italia y el vanguardista Mercado Urbano Tobalaba (MUT).",
-            "Parada 1, Barrio Italia, diseño, arte y vida local en Providencia.",
-            "Comenzaremos nuestra ruta en el Barrio Italia, consolidado como el distrito más cool y creativo de Chile. Caminaremos por sus icónicas calles y casas convertidas en galerías de arte, tiendas de diseño independiente, anticuarios, cafés de especialidad y bares de autor. Aquí descubrirás cómo disfrutan realmente los santiaguinos de su ciudad: te revelaremos los secretos de la gastronomía chilena, la cultura del vino y las mejores terrazas escondidas para ir de copas o cenar después del recorrido.",
-            "Parada 2, conexión local en el Metro de Santiago.",
-            "Para vivir la ciudad como un verdadero local, realizaremos un breve trayecto en el Metro de Santiago (uno de los sistemas de transporte subterráneo más modernos de Sudamérica) que nos llevará desde el corazón del Barrio Italia hasta el lujoso distrito de Las Condes.",
-            "Parada 3: Mercado Urbano Tobalaba (MUT), el gigante gastronómico de Latinoamérica",
-            "Nuestro recorrido culmina en el MUT (Mercado Urbano Tobalaba), reconocido internacionalmente en el radar gastronómico de 50 Best Discovery y considerado el mercado culinario más viral de América Latina. Te sorprenderás con su impresionante arquitectura biológica y futurista, sus jardines colgantes y una oferta que supera los 100 restaurantes, cervecerías artesanales, cafeterías y tiendas de concepto. Desde preparaciones típicas chilenas reinventadas hasta cocina de vanguardia global, finalizaremos el tour dentro del mercado para que puedas quedarte a disfrutar su increíble propuesta a tu propio ritmo.",
+            "Santiago Viral: A Pie Por el Mercado Urbano Tobalaba (MUT) y el Barrio Italia.",
+            "Si te preguntas qué hacer en Santiago de Chile más allá del casco histórico, este tour a pie diseñado para explorar los epicentros culturales y gastronómicos más virales del momento, te hará descubrir la cara más moderna, creativa y deliciosa de Santiago de Chile: el vanguardista Mercado Urbano Tobalaba (MUT) y el Bohemio Barrio Italia.",
+            "Parada 1: Mercado Urbano Tobalaba (MUT), el gigante gastronómico de Latinoamérica.",
+            "Nuestro recorrido comienza en el MUT (Mercado Urbano Tobalaba), reconocido internacionalmente en el radar gastronómico de 50 Best Discovery y considerado el mercado culinario más viral de América Latina. Te sorprenderás con su impresionante arquitectura biológica y futurista, sus jardines colgantes y una oferta que supera los 100 restaurantes, cervecerías artesanales, cafeterías y tiendas de concepto. Desde preparaciones típicas chilenas reinventadas hasta cocina de vanguardia global, recorreremos el mercado para descubrir su increíble propuesta.",
+            "Parada 2: conexión local en el Metro de Santiago.",
+            "Para vivir la ciudad como un verdadero local, realizaremos un breve trayecto en el Metro de Santiago (uno de los sistemas de transporte subterráneo más modernos de Sudamérica).",
+            "Parada 3: Barrio Italia, diseño, arte y vida local en Providencia.",
+            "Finalizaremos nuestra ruta en el Barrio Italia, consolidado como el distrito más cool y creativo de Chile. Caminaremos por sus icónicas calles y casas convertidas en galerías de arte, tiendas de diseño independiente, anticuarios, cafés de especialidad y bares de autor. Aquí descubrirás cómo disfrutan realmente los santiaguinos de su ciudad: te revelaremos los secretos de la gastronomía chilena, la cultura del vino y las mejores terrazas escondidas para ir de copas o cenar después del recorrido.",
             "A lo largo de estas 2,5 horas, tu guía local te entregará recomendaciones personalizadas sobre qué comer en Santiago, vinos chilenos y los mejores panoramas para aprovechar al máximo tu viaje.",
             "¡Salud y bienvenidos a la mejor cara de Santiago!",
             "---",
-            "A Walking Tour Through Barrio Italia and the Mercado Urbano Tobalaba (MUT).",
-            "If you’re wondering what to do in Santiago, Chile, beyond the historic city center, this walking tour designed to explore the most trending cultural and gastronomic hub, will introduce you to the modern, creative, and delicious side of the city: the bohemian Barrio Italia and the cutting-edge Mercado Urbano Tobalaba (MUT).",
-            "Stop 1: Barrio Italia—design, art, and local life in Providencia.",
-            "We’ll begin our route in Barrio Italia, now firmly established as Chile’s coolest and most creative district. We’ll stroll through its iconic streets, where historic homes have been transformed into art galleries, independent design boutiques, antique shops, specialty coffee spots, and artisanal bars. Here, you’ll discover how the locals *santiaguinos* truly enjoy their city. We’ll share the secrets of Chilean cuisine and wine culture, and point you towards the best hidden terraces for a drink or dinner after the tour.",
+            "A Walking Tour Through Mercado Urbano Tobalaba (MUT) and Barrio Italia.",
+            "If you’re wondering what to do in Santiago, Chile, beyond the historic city center, this walking tour designed to explore the most trending cultural and gastronomic hubs will introduce you to the modern, creative, and delicious side of the city: the cutting-edge Mercado Urbano Tobalaba (MUT) and the bohemian Barrio Italia.",
+            "Stop 1: Mercado Urbano Tobalaba (MUT) — Latin America’s gastronomic giant.",
+            "Our route begins at the MUT (Mercado Urbano Tobalaba), a destination recognized internationally by 50 Best Discovery and hailed as the most trending culinary market in Latin America. You’ll be amazed by its striking, futuristic, bio-inspired architecture and lush hanging gardens, as well as its vast selection of over 100 restaurants, craft breweries, cafés, and concept stores—from reimagined traditional Chilean dishes to cutting-edge global cuisine.",
             "Stop 2: A local experience on the Santiago Metro.",
-            "To experience the city like a true local, we’ll take a short ride on the Santiago Metro, one of the most modern underground transit systems in South America, traveling from the heart of Barrio Italia to the upscale district of Las Condes.",
-            "Stop 3: Mercado Urbano Tobalaba (MUT) Latin America’s gastronomic giant.",
-            "Our tour concludes at the MUT (Mercado Urbano Tobalaba), a destination recognized internationally by *50 Best Discovery* and hailed as the most trending culinary market in Latin America. You’ll be amazed by its striking, futuristic, bio-inspired architecture and lush hanging gardens, as well as its vast selection of over 100 restaurants, craft breweries, cafés, and concept stores. From reimagined traditional Chilean dishes to cutting-edge global cuisine, the tour ends inside the market, allowing you to stay and enjoy its incredible offerings at your own pace. Over the course of these 2.5 hours, your local guide will provide personalized recommendations on what to eat in Santiago, Chilean wine, and the best activities to help you make the most of your trip.",
+            "To experience the city like a true local, we’ll take a short ride on the Santiago Metro, one of the most modern underground transit systems in South America.",
+            "Stop 3: Barrio Italia — design, art, and local life in Providencia.",
+            "We’ll conclude our route in Barrio Italia, now firmly established as Chile’s coolest and most creative district. We’ll stroll through its iconic streets, where historic homes have been transformed into art galleries, independent design boutiques, antique shops, specialty coffee spots, and artisanal bars. Here, you’ll discover how the locals (santiaguinos) truly enjoy their city, with insider tips on Chilean cuisine, wine culture, and the best hidden terraces for a drink or dinner after the tour.",
+            "Over the course of these 2.5 hours, your local guide will provide personalized recommendations on what to eat in Santiago, Chilean wine, and the best activities to help you make the most of your trip.",
             "Cheers, and welcome to the very best side of Santiago!"
         ].join('\n\n'),
         duration: "2h 30m",
-        startPoint: "Barrio Italia (Punto de encuentro por confirmar)",
+        startPoint: "Mercado Urbano Tobalaba - MUT (Punto de encuentro por confirmar)",
         maxGroup: "Máx 15 personas",
         languages: "Español / English",
         image: "/tours/barrio-italia.jpg",
         images: [
-            "/tours/tour-1/barrio-italia.jpg",
+            "/tours/tour-1/mut.jpg",
             "/tours/tour-1/metro.jpg",
-            "/tours/tour-1/mut.jpg"
+            "/tours/tour-1/barrio-italia.jpg"
         ],
-        stops: ["Barrio Italia", "Metro de Santiago", "Mercado Urbano Tobalaba (MUT)"],
+        stops: ["Mercado Urbano Tobalaba (MUT)", "Metro de Santiago", "Barrio Italia"],
         rating: 5.0,
         reviewsCount: 10
     },
@@ -114,6 +116,24 @@ function getTourStatus(slug: string): boolean {
         console.error("Error reading tour status:", e);
     }
     return toursData[slug]?.active ?? false;
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+    const { slug } = await params;
+    const tour = toursData[slug];
+    if (!tour) return {};
+
+    return {
+        title: tour.title,
+        description: tour.description,
+        alternates: {
+            canonical: `https://freewalkingtoursantiago.cl/tours/${slug}`,
+        },
+    };
 }
 
 export default async function TourPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -178,7 +198,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
                                 { icon: Clock, label: "DURACIÓN", val: tour.duration },
                                 { icon: Globe2, label: "IDIOMAS", val: "ES/EN" },
                                 { icon: CircleDollarSign, label: "PRECIO", val: "Free Tour" },
-                                { icon: Star, label: "RESSEÑAS", val: `${tour.rating}/5` }
+                                { icon: Star, label: "RESEÑAS", val: `${tour.rating}/5` }
                             ].map((s, i) => (
                                 <div key={i} className="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex flex-col items-center">
                                     <s.icon className="text-accent mb-2" size={20} />

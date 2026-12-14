@@ -3,7 +3,6 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://freewalkingtoursantiago.cl'
 
-    // Define tours slugs manually as per current project implementation
     const tours = [
         'tour-barrio-italia-mut',
         'tour-teleferico-mut',
@@ -16,6 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
     }))
 
+    const infoPages = ['nosotros', 'contacto', 'privacidad'].map((path) => ({
+        url: `${baseUrl}/${path}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+    }))
+
     return [
         {
             url: baseUrl,
@@ -24,5 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1,
         },
         ...tourEntries,
+        ...infoPages,
     ]
 }

@@ -6,7 +6,7 @@ import { Mail, Users, Loader2, CheckCircle2 } from "lucide-react";
 const WHATSAPP_NUMBER = "56983072325";
 
 const TOUR_NAMES: Record<string, string> = {
-    "tour-barrio-italia-mut": "Santiago Viral: Barrio Italia y MUT",
+    "tour-barrio-italia-mut": "Santiago Viral: MUT y Barrio Italia",
     "tour-teleferico-mut": "Teleférico Sanhattan y MUT",
 };
 
@@ -102,7 +102,7 @@ export default function BookingForm() {
                         onChange={(e) => setFormData({ ...formData, tour: e.target.value })}
                         disabled={loading}
                     >
-                        <option value="tour-barrio-italia-mut">Santiago Viral: Barrio Italia y MUT</option>
+                        <option value="tour-barrio-italia-mut">Santiago Viral: MUT y Barrio Italia</option>
                         <option value="tour-teleferico-mut">Teleférico Sanhattan y MUT - PRÓXIMAMENTE</option>
                     </select>
                 </div>
