@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archivo de arranque para el hosting Node (CommonJS, no forma parte del build)
+    "server.js",
   ]),
 ]);
 
