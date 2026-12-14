@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# empaquetados de despliegue
+_pkg/
+freetour-santiago.zip
+*.tar.gz
+*.tgz
+*.tar
+*.gz
+
+# material original de fotos (no va al repo)
+imagenes-tour-1/
+verify-zip/

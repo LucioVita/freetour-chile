@@ -59,8 +59,10 @@ export default function BookingForm() {
             window.location.href = url;
         }
 
-        setLoading(false);
-        setSubmitted(true);
+        setTimeout(() => {
+            setLoading(false);
+            setSubmitted(true);
+        }, 100);
     };
 
     if (submitted) {
@@ -145,10 +147,13 @@ export default function BookingForm() {
                             onChange={(e) => {
                                 const newFecha = e.target.value;
                                 const isSunday = new Date(newFecha + "T12:00:00").getDay() === 0;
+                                // Si es domingo, forzar hora 11:00, otherwise mantener hora actual o 15:00
+                                const defaultHour = isSunday ? "11:00" 
+                                    : (formData.hora && formData.hora !== "15:00" ? formData.hora : "11:00");
                                 setFormData({
                                     ...formData,
                                     fecha: newFecha,
-                                    hora: isSunday ? "11:00" : formData.hora
+                                    hora: isSunday ? "11:00" : defaultHour
                                 });
                             }}
                             disabled={loading}

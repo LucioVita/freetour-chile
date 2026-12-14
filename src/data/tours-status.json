@@ -1,6 +1,4 @@
 {
-    "free-tour-santiago-imprescindible": true,
-    "tour-mut-santiago-urbano": false,
-    "tour-dictadura-chile-1973": false,
-    "tour-barrio-yungay-arte-urbano": false
+    "tour-barrio-italia-mut": true,
+    "tour-teleferico-mut": false
 }
