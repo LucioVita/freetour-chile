@@ -1,0 +1,6 @@
+
+IsPublic IsSerial Name                                     BaseType                                                    
+-------- -------- ----                                     --------                                                    
+True     True     Char                                     System.ValueType                                            
+
+
