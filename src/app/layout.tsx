@@ -46,7 +46,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/fav-icon.jpg",
+    shortcut: "/fav-icon.jpg",
+    apple: "/fav-icon.jpg",
   },
 };
 
